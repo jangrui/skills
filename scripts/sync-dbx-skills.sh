@@ -7,20 +7,10 @@
 #   - SKILL.md 在 skills/<name>/ 子目录，可用 sparse-checkout
 #   - skill 为纯 md 使用指南，运行时依赖独立发布的 npm 包 @dbx-app/cli
 #
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录
-#   - 每个 skill 目录保存 .upstream-commit
-#   - 同步后跑自包含性自检
-#
 # 用法：
 #   ./scripts/sync-dbx-skills.sh              # 检查并同步全部
 #   ./scripts/sync-dbx-skills.sh dbx          # 只同步 dbx
 #   ./scripts/sync-dbx-skills.sh --check      # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/dbx/ .claude-plugin/marketplace.json
-#   git add skills/dbx/
-#   git commit -m "chore(dbx): sync upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -47,7 +37,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,24p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

@@ -1,16 +1,5 @@
 name: Sync skills
 
-# 统一的 skill 同步 workflow（matrix 驱动，替代 12 个独立 workflow）
-# 每个矩阵项对应一个市场场景组：
-#   - marketplace_group: marketplace 条目名，用于版本、分支和并发锁
-#   - components:         同组的上游同步脚本；定时任务中串行执行
-#   - pr_hint:            PR 正文中给 review 者的路径提示
-#
-# 机制：跑 scripts/sync-<plugin>-skills.sh → 已收录内容变化时递增组版本 → 自动开 PR → 自动审核 → 自动合并
-# 失败检测：同步脚本非零退出或输出 ❌ 即视为失败，重试一次后仍失败则在 job 末尾报错（不阻塞其他同步源）
-# 自动审核门禁（本 workflow）：diff 仅限 skills/ 和 marketplace 版本、无 SKILL.md 被删、JSON 合法
-# AI 审核：由 CodeRabbit GitHub App 独立评审（非阻塞，仅建议）
-# 修 bug 只改这一个文件即可，不再维护 12 份副本
 "on":
   schedule:
     - cron: '0 21 * * *'

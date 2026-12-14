@@ -9,20 +9,9 @@
 #   - zip 内容平铺在根目录（SKILL.md / _meta.json / config.json / references/ / scripts/）
 #   - scripts/ 为纯 Python 标准库 MCP 桥接脚本，运行时依赖 python3 + TENCENT_MEETING_TOKEN
 #
-# 机制：
-#   - 下载 latest zip → python3 安全解包（zip-slip 防护 + 软链拒绝 + mtime 规范化）
-#   - rsync --checksum 与 vendored 树做内容级比对（无版本号可比，全凭内容判漂移）
-#   - rsync 到 skills/tencent-adm/<skill>/，.upstream-commit 记录 zip URL + sha256
-#   - pin 未变时仍做内容比对，检出并覆盖对 vendored 树的手改
-#   - 同步后跑自包含性自检 + 市场组版本联动
-#
 # 用法：
 #   ./scripts/sync-tencent-adm-skills.sh --check     # 仅检查不修改（dry-run）
 #   ./scripts/sync-tencent-adm-skills.sh             # 同步
-#
-# 同步后请人工 review：
-#   git diff -- skills/tencent-adm/ .claude-plugin/marketplace.json
-#   git commit -m "chore(tencent-adm): sync tencent-meeting-mcp upstream v<旧>→v<新>"
 # ============================================================================
 
 set -euo pipefail
@@ -44,7 +33,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,29p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     *)
       echo "❌ 未知参数：${arg}"

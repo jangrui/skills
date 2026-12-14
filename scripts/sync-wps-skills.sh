@@ -9,21 +9,11 @@
 #   - 运行时依赖 kdocs-cli：官方 CDN 预编译二进制，由 skill 内 scripts/setup.sh 安装
 #   - zip 内容为纯 markdown 参考文档 + setup 脚本，无软链、无二进制
 #
-# 机制：
-#   - 下载 pin 版本 zip 并校验 sha256（防 CDN 同版本号内容漂移）
-#   - python3 安全解包（反斜杠路径规范化 + zip-slip 防护 + 软链拒绝）
-#   - rsync 到 skills/wps/<skill>/，.upstream-commit 记录 zip URL + sha256
-#   - pin 未变时仍做内容比对，检出并覆盖对 vendored 树的手改
-#   - 同步后跑自包含性自检 + 市场组版本联动
-#
 # 用法：
 #   ./scripts/sync-wps-skills.sh --check     # 仅检查不修改（dry-run）
 #   ./scripts/sync-wps-skills.sh             # 同步
 #
 # 升级上游版本：改 VERSION 与 SHA256 两个变量后运行本脚本。
-# 同步后请人工 review：
-#   git diff -- skills/wps/ .claude-plugin/marketplace.json
-#   git commit -m "chore(wps): sync kdocs upstream v<旧>→v<新>"
 # ============================================================================
 
 set -euo pipefail
@@ -45,7 +35,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,33p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     *)
       echo "❌ 未知参数：${arg}"

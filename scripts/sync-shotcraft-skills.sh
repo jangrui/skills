@@ -9,22 +9,9 @@
 #   - 运行时依赖均为已发布 npm 包（remotion / @remotion/* / three /
 #     @react-three/fiber / @remotion/three）与 ffmpeg、librosa（pip）
 #
-# 机制：
-#   - 浅克隆 + rsync 排除非运行时文件（README/LICENSE/.github/agents 等）
-#   - 同步后把 workbench/demosrc 相对软链物化为 demos/ 目录副本：ZCode 市场安装器
-#     会把缓存里的相对软链改写成安装期临时目录的绝对路径（用后即删 → 悬空），
-#     vendored 树不能携带跨目录软链
-#   - 用 .upstream-commit 记录当前 vendor 的上游 commit，秒判是否最新
-#   - 同步后自动跑「自包含性自检」，防止上游引入兄弟包依赖导致 vendor 断裂
-#
 # 用法：
 #   ./scripts/sync-shotcraft-skills.sh            # 检查并同步
 #   ./scripts/sync-shotcraft-skills.sh --check    # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/shotcraft/ .claude-plugin/marketplace.json
-#   git add skills/shotcraft/
-#   git commit -m "chore(shotcraft): sync video-shotcraft upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -43,7 +30,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,29p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     *)
       echo "❌ 未知参数：${arg}（仅支持 --check / -n / --help）"

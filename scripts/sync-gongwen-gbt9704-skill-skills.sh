@@ -13,19 +13,9 @@
 #       其结论已记录在 references/*.md 文本中）、scripts/install.sh|ps1 与
 #       tests/test-install.sh（上游自装通道，本仓库走市场安装）
 #
-# 机制：
-#   - 浅克隆 + rsync 排除非运行时文件（README/LICENSE/.github/agents 等）
-#   - 用 .upstream-commit 记录当前 vendor 的上游 commit，秒判是否最新
-#   - 同步后自动跑「自包含性自检」，防止上游引入 npm 依赖导致 vendor 断裂
-#
 # 用法：
 #   ./scripts/sync-gongwen-gbt9704-skill-skills.sh            # 检查并同步
 #   ./scripts/sync-gongwen-gbt9704-skill-skills.sh --check    # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/gongwen-gbt9704-skill/ .claude-plugin/marketplace.json
-#   git add skills/gongwen-gbt9704-skill/
-#   git commit -m "chore(gongwen-gbt9704-skill): sync upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -44,7 +34,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,29p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     *)
       echo "❌ 未知参数：${arg}（仅支持 --check / -n / --help）"

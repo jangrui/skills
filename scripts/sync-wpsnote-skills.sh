@@ -4,28 +4,15 @@
 #
 # 上游特点（单仓库多 skill / 扁平）：
 #   - wpsnote/wpsnote-skills 的 skills/ 下每个 skill 一个子目录（无统一前缀；v0.2.0 起收敛为 13 个）
-#   - 一次 sparse-checkout skills/ 即可拿到全部
-#   - 所有 skill 共享同一上游 commit
 #   - 运行时主要依赖云端 MCP（wpsnote）或云端 CLI（wpsnote-cli）
 #   - 部分 skill 含 Python 脚本（stdlib + 可选 pip 包：httpx/bs4/requests 等）
 #   - xiaohongshu 的 image_gen.py 已内联到其 scripts/，
 #     无需 vendor 上游根目录 comm_script/
 #
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录
-#   - 每个 skill 目录单独保存 .upstream-commit
-#   - rsync 排除 tests/ 等非运行时噪声
-#   - 同步后跑「自包含性自检」
-#
 # 用法：
 #   ./scripts/sync-wpsnote-skills.sh                      # 检查并同步全部
 #   ./scripts/sync-wpsnote-skills.sh wpsnote              # 只同步 wpsnote
 #   ./scripts/sync-wpsnote-skills.sh --check              # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/wpsnote/<name>/ .claude-plugin/marketplace.json
-#   git add skills/wpsnote/
-#   git commit -m "chore(wpsnote): sync <name> upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -57,7 +44,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,36p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

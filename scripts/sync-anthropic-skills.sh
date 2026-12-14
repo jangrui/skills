@@ -2,11 +2,6 @@
 # ============================================================================
 # sync-anthropic-skills.sh — 同步 anthropics/skills 的上游 skill 到 vendor 目录
 #
-# 上游特点（与 golang/lark 同属「单仓库多 skill / skills/ 子目录」型）：
-#   - anthropics/skills 官方仓库，skills/ 下 17 个 skill 子目录（无统一前缀）
-#   - 一次 sparse-checkout skills/ 即可拿到全部
-#   - 所有 skill 共享同一上游 commit
-#
 # 与仓库通用约定的两处刻意偏离（勿"修复"）：
 #   - 保留各 skill 目录内的 LICENSE.txt：SKILL.md frontmatter 显式引用
 #     `license: Complete terms in LICENSE.txt`，且 docx/pdf/pptx/xlsx 四个 skill
@@ -15,20 +10,10 @@
 #   - 保留 skill-creator 的 agents/：grader.md/comparator.md/analyzer.md 被
 #     SKILL.md 直接引用，是 skill 本体而非仓库级 Claude 配置。
 #
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录（不要 spec/ template/ .claude-plugin/ 等）
-#   - 每个 skill 目录单独保存 .upstream-commit
-#   - 同步后自动跑「自包含性自检」，防止上游引入兄弟包依赖导致 vendor 断裂
-#
 # 用法：
 #   ./scripts/sync-anthropic-skills.sh              # 检查并同步全部
 #   ./scripts/sync-anthropic-skills.sh mcp-builder   # 只同步 mcp-builder
 #   ./scripts/sync-anthropic-skills.sh --check       # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/anthropic/<name>/ .claude-plugin/marketplace.json
-#   git add skills/anthropic/
-#   git commit -m "chore(anthropic): sync <name> upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -60,7 +45,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,36p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

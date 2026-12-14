@@ -10,20 +10,10 @@
 #   - skill 为纯 SKILL.md，运行时依赖 npx @firecrawl/anydoc（npm 已发布，
 #     已验证），Node 20+ 免安装
 #
-# 机制：
-#   - git sparse-checkout cone 模式拉上游 skills/ 目录
-#   - 每个 skill 目录单独保存 .upstream-commit
-#   - 自动检测上游新增 skill
-#
 # 用法：
 #   ./scripts/sync-anydoc-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-anydoc-skills.sh convert-documents-to-markdown
 #   ./scripts/sync-anydoc-skills.sh --check             # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/anydoc/<name>/ .claude-plugin/marketplace.json
-#   git add skills/anydoc/
-#   git commit -m "chore(anydoc): sync <name> upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -61,7 +51,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,30p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

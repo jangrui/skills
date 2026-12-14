@@ -8,24 +8,12 @@
 #   - 图片生成驱动的前端设计 skill（2026-11 自 taste-skill 拆出的独立仓库）
 #   - 根目录无 package.json，无 workspaces，无运行时脚本依赖
 #     （tests/ 为仓库维护资产，不 vendor）
-#   - 所有 skill 共享同一上游 commit
 #   - 纯 SKILL.md，自包含
-#
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录
-#   - 扁平结构：skills/imagegen/<skill>/
-#   - 每个 skill 目录单独保存 .upstream-commit
-#   - 同步后跑「自包含性自检」
 #
 # 用法：
 #   ./scripts/sync-imagegen-skills.sh                  # 检查并同步全部
 #   ./scripts/sync-imagegen-skills.sh imagegen-frontend-web  # 只同步某个
 #   ./scripts/sync-imagegen-skills.sh --check          # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/imagegen/ .claude-plugin/marketplace.json
-#   git add skills/imagegen/
-#   git commit -m "chore(imagegen): sync upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -52,7 +40,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,32p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

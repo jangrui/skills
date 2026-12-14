@@ -89,7 +89,7 @@
 
 ### 上游更新如何同步？
 
-`.github/workflows/sync-skills.yml` 每天运行各 `scripts/sync-*-skills.sh`，有变化时自动开 PR，审核通过即合并。同步脚本非零退出或输出 ❌ 时，会先重试一次，仍失败则让该次运行失败，避免 skill 静默停更。本地可运行 `python3 scripts/validate-repo.py` 校验清单、skill 元数据与 workflow 配置的一致性。
+每天自动同步并开 PR，审核通过即合并，见 `.github/workflows/sync-skills.yml`。
 
 ### 为什么 ZCode 会占用较多磁盘空间？
 

@@ -2,22 +2,9 @@
 # ============================================================================
 # sync-gzh-skills.sh — 同步 isjiamu/gzh-design-skill 上游更新到 vendor 目录
 #
-# 机制：
-#   - 浅克隆 + rsync 排除非运行时文件（archive/ 为上游 v1 旧版主题、docs/
-#     为展示页，均无运行时引用，一并排除）
-#   - 用 .upstream-commit 记录当前 vendor 的上游 commit，秒判是否最新
-#   - 同步后自动跑「自包含性自检」：兄弟包依赖 + package.json 外部依赖
-#     + Python import 标准库检查（本 skill 的 scripts/ 是纯 Python，标准库
-#     检查是通用自检覆盖不到的盲区）
-#
 # 用法：
 #   ./scripts/sync-gzh-skills.sh                  # 检查并同步
 #   ./scripts/sync-gzh-skills.sh --check          # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/gzh/gzh-design/ .claude-plugin/marketplace.json
-#   git add skills/gzh/
-#   git commit -m "chore(gzh): sync gzh-design upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -36,7 +23,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,20p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*|*)
       echo "❌ 未知参数：${arg}（仅支持 --check / -n / --help）"

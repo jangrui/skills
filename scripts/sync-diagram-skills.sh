@@ -2,24 +2,10 @@
 # ============================================================================
 # sync-diagram-skills.sh — 同步绘图六件套上游更新到 vendor 目录
 #
-# 机制：
-#   - 用 git sparse-checkout 只拉上游仓库的 skill 子目录（不要 .git/tests/docs）
-#   - 用 .upstream-commit 记录当前 vendor 的上游 commit，秒判是否最新
-#   - 同步后自动跑「自包含性自检」，防止上游引入兄弟包依赖导致 vendor 断裂
-#
 # 用法：
 #   ./scripts/sync-diagram-skills.sh             # 检查并同步全部 6 个
 #   ./scripts/sync-diagram-skills.sh drawio      # 只同步 drawio
 #   ./scripts/sync-diagram-skills.sh --check     # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/<name>/<name>/ .claude-plugin/marketplace.json
-#   git add skills/
-#   git commit -m "chore(diagram): sync <name> upstream <old>→<new>"
-#
-# 目录约定（2026-08-15 起按源仓库归属，不再用主题聚合目录）：
-#   每个 skill 各自一个顶层仓目录 skills/<repo>/<skill>/，如
-#   skills/drawio/drawio、skills/archify/archify
 # ============================================================================
 
 set -euo pipefail
@@ -80,7 +66,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,20p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

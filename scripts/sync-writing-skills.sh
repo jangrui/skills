@@ -11,25 +11,10 @@
 #   - 因此用整仓库浅克隆 + rsync 精选文件（SKILL.md + LICENSE），
 #     而非 sparse-checkout skills/<name>/
 #
-# 机制：
-#   - git clone --depth 1 浅克隆上游（仅 4 个文件，体积可忽略）
-#   - rsync 只取 SKILL.md + skill 自带子目录（丢弃 README/LICENSE/.gitignore 等仓库级文件）
-#   - 用 .upstream-commit 记录当前 vendor 的上游 commit，秒判是否最新
-#   - 同步后自动跑「自包含性自检」
-#
 # 用法：
 #   ./scripts/sync-writing-skills.sh             # 检查并同步全部
 #   ./scripts/sync-writing-skills.sh humanizer-zh # 只同步指定
 #   ./scripts/sync-writing-skills.sh --check      # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/<name>/<name>/ .claude-plugin/marketplace.json
-#   git add skills/
-#   git commit -m "chore(writing): sync <name> upstream <old>→<new>"
-#
-# 目录约定（2026-08-15 起按源仓库归属，不再用主题聚合目录）：
-#   每个 skill 各自一个顶层仓目录 skills/<repo>/<skill>/，如
-#   skills/humanizer/humanizer、skills/stop-slop/stop-slop
 # ============================================================================
 
 set -euo pipefail
@@ -78,7 +63,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,25p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

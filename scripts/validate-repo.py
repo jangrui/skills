@@ -1,19 +1,11 @@
 #!/usr/bin/env python3
-"""仓库一致性校验：PR 与定时同步共用，任一检查失败即以非零退出。
-
-检查项：
-  1. marketplace.json 结构：必填字段、组名与 skill 路径不重复、图标文件存在
-  2. 每个已收录 skill：目录存在、SKILL.md 有 frontmatter 且含 name / description，
-     description 不超过 1024 字符，组内 name 不重复
-  3. 同步脚本、workflow 手动触发选项、matrix components 三者一致；
-     matrix 覆盖全部市场组
-  4. 已收录 skill 目录内无符号链接（ZCode 等以仓库为插件根缓存，软链会失效）
-"""
+"""仓库一致性校验：PR 与定时同步共用，任一检查失败即以非零退出。"""
 
 from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -131,9 +123,27 @@ def check_workflow(plugins: list[dict]) -> None:
         error(f"workflow matrix 引用了不存在的市场组：{', '.join(extra)}")
 
 
+def check_readme(plugins: list[dict]) -> None:
+    installs = set(re.findall(r"/plugin install ([a-z0-9-]+)@", (ROOT / "README.md").read_text(encoding="utf-8")))
+    names = {plugin.get("name") for plugin in plugins}
+    if missing := sorted(names - installs):
+        error(f"README 缺少安装命令：{', '.join(missing)}")
+    if extra := sorted(installs - names):
+        error(f"README 安装命令引用了不存在的市场组：{', '.join(extra)}")
+
+
+def check_script_help() -> None:
+    for path in sorted((ROOT / "scripts").glob("sync-*-skills.sh")):
+        result = subprocess.run(["bash", str(path), "--help"], capture_output=True, text=True, timeout=30)
+        if result.returncode != 0 or "用法" not in result.stdout:
+            error(f"{path.name}: --help 未输出用法说明")
+
+
 def main() -> int:
     plugins = check_marketplace()
     check_workflow(plugins)
+    check_readme(plugins)
+    check_script_help()
     skill_count = sum(len(plugin.get("skills", [])) for plugin in plugins)
     if errors:
         print(f"❌ 校验失败（{len(errors)} 项）：")

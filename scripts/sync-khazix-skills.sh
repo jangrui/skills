@@ -6,7 +6,6 @@
 #   - 单仓库多 skill，扁平：skill 目录直接在仓库根（aihot/ hv-analysis/
 #     khazix-writer/ leader/ neat-freak/ storage-analyzer/），每目录一个 SKILL.md
 #   - 脚本自动扫上游根目录发现 skill（含 SKILL.md 的子目录）
-#   - 所有 skill 共享同一上游 commit
 #   - Python 依赖：storage-analyzer 纯标准库；hv-analysis 需已发布的
 #     pip 公开包 weasyprint / markdown（SKILL.md 内注明安装命令）
 #
@@ -17,20 +16,10 @@
 #   - .gitignore        本仓库根 .gitignore 忽略一切嵌套 .gitignore，
 #                       留在工作区会造成 git 状态不一致
 #
-# 机制：
-#   - git sparse-checkout 拉上游各 skill 目录（cone 模式认目录，此处合法）
-#   - 每个 skill 目录单独保存 .upstream-commit
-#   - 同步后跑「自包含性自检」（含 Python 非标准库 import 告警）
-#
 # 用法：
 #   ./scripts/sync-khazix-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-khazix-skills.sh neat-freak          # 只同步 neat-freak
 #   ./scripts/sync-khazix-skills.sh --check             # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/khazix/<name>/ .claude-plugin/marketplace.json
-#   git add skills/khazix/
-#   git commit -m "chore(khazix): sync <name> upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -74,7 +63,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,40p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

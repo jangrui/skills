@@ -2,25 +2,10 @@
 # ============================================================================
 # sync-lark-skills.sh — 同步飞书官方 lark-cli 的上游 skill 到 vendor 目录
 #
-# 上游特点（与 diagram / writing 不同）：
-#   - 单仓库多 skill：larksuite/cli 的 skills/ 下有 27 个 lark-* 子目录
-#   - 一次 sparse-checkout skills/ 即可拿到全部，无需循环 clone 27 次
-#   - 所有 skill 共享同一上游 commit（同一仓库的同一 HEAD）
-#
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录（不要 .git/cmd/internal/tests）
-#   - 每个 skill 目录单独保存 .upstream-commit（虽然值相同，但便于单 skill 回退定位）
-#   - 同步后自动跑「自包含性自检」，防止上游引入兄弟包依赖导致 vendor 断裂
-#
 # 用法：
 #   ./scripts/sync-lark-skills.sh                  # 检查并同步全部
 #   ./scripts/sync-lark-skills.sh lark-base        # 只同步 lark-base
 #   ./scripts/sync-lark-skills.sh --check          # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/lark/<name>/ .claude-plugin/marketplace.json
-#   git add skills/lark/
-#   git commit -m "chore(lark): sync <name> upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -49,7 +34,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,24p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

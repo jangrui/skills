@@ -7,20 +7,10 @@
 #   - SKILL.md 在 skills/<name>/ 子目录，可用 sparse-checkout
 #   - skill 为 Python 脚本（仅标准库），运行时依赖 python3 + LIBTV_ACCESS_KEY
 #
-# 机制：
-#   - git sparse-checkout 只拉上游 skills/ 子目录
-#   - 每个 skill 目录保存 .upstream-commit
-#   - 同步后跑自包含性自检
-#
 # 用法：
 #   ./scripts/sync-libtv-skills.sh              # 检查并同步全部
 #   ./scripts/sync-libtv-skills.sh libtv-skill  # 只同步 libtv-skill
 #   ./scripts/sync-libtv-skills.sh --check      # 仅检查不修改（dry-run）
-#
-# 同步后请人工 review：
-#   git diff -- skills/libtv/ .claude-plugin/marketplace.json
-#   git add skills/libtv/
-#   git commit -m "chore(libtv): sync upstream <old>→<new>"
 # ============================================================================
 
 set -euo pipefail
@@ -47,7 +37,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,22p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"

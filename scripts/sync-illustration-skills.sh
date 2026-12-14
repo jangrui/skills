@@ -10,9 +10,6 @@
 #   ./scripts/sync-illustration-skills.sh                        # 全部
 #   ./scripts/sync-illustration-skills.sh ian-xiaohei-illustrations  # 单个
 #   ./scripts/sync-illustration-skills.sh --check                # dry-run
-#
-# 同步后请人工 review：
-#   git diff -- skills/illustration/ .claude-plugin/marketplace.json
 # ============================================================================
 
 set -euo pipefail
@@ -39,7 +36,7 @@ for arg in "$@"; do
   case "$arg" in
     --check|-n) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,20p' "$0" | sed 's/^# \?//'
+      awk 'NR>2 && /^# ====/{exit} NR>2{sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
     -*)
       echo "❌ 未知参数：${arg}"
