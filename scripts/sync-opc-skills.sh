@@ -2,17 +2,6 @@
 # ============================================================================
 # sync-opc-skills.sh — 同步 ReScienceLab/opc-skills 上游 skill 到 vendor 目录
 #
-# 上游特点：
-#   - 单仓库多 skill，skill 在 skills/<name>/ 子目录（sparse-checkout 合法：
-#     cone 模式认目录，skills/ 是目录）
-#   - 面向 solopreneur 的营销/调研/设计技能：Gemini 生图（nanobanana）、
-#     logo/banner 制作、Reddit/Twitter/ProductHunt 抓取、需求调研
-#     （requesthunt CLI，已发布 GitHub Releases）、SEO/GEO、域名选购、
-#     会话知识归档（archive）
-#   - Python 脚本依赖 stdlib + 已发布 pip 包（google-genai、pillow），
-#     无 workspace 兄弟包（credential/twitter_api 等裸名 import 均为
-#     skill 内 scripts/ 同级模块，已验证）
-#
 # 用法：
 #   ./scripts/sync-opc-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-opc-skills.sh reddit               # 只同步一个 skill

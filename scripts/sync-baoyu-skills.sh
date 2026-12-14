@@ -2,12 +2,6 @@
 # ============================================================================
 # sync-baoyu-skills.sh — 同步 JimLiu/baoyu-skills 上游 skill 到 vendor 目录
 #
-# 上游特点：
-#   - monorepo packages/ 下的兄弟包（baoyu-chrome-cdp / baoyu-md / baoyu-fetch）
-#     已发布到 npm；skill 内 scripts/package.json 以版本号声明依赖，
-#     运行时 `bun install` 可从 npm 拉取，无需 vendor packages/
-#   - baoyu-codex-imagegen / baoyu-fetch 源码已内联到对应 skill 的 scripts/ 中
-#
 # 用法：
 #   ./scripts/sync-baoyu-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-baoyu-skills.sh baoyu-image-gen     # 只同步 baoyu-image-gen

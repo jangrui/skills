@@ -2,11 +2,6 @@
 # ============================================================================
 # sync-golang-skills.sh — 同步 samber/cc-skills-golang 的上游 skill 到 vendor 目录
 #
-# 排除项（与 lark 的差异）：
-#   - 排除 evals/：每个 skill 下的 evals/ 是上游 CI 评估数据（evals.json），
-#     0 个 SKILL.md 引用它，纯非运行时文件。排除可省 32% 体积。
-#   - 保留 references/ 和 assets/：被大量 SKILL.md 引用（43/46 和 6/46），是 skill 知识库。
-#
 # 用法：
 #   ./scripts/sync-golang-skills.sh                  # 检查并同步全部
 #   ./scripts/sync-golang-skills.sh golang-benchmark # 只同步 golang-benchmark

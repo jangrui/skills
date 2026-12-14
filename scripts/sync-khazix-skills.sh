@@ -2,20 +2,6 @@
 # ============================================================================
 # sync-khazix-skills.sh — 同步 KKKKhazix/khazix-skills 上游 skill 到 vendor 目录
 #
-# 上游特点：
-#   - 单仓库多 skill，扁平：skill 目录直接在仓库根（aihot/ hv-analysis/
-#     khazix-writer/ leader/ neat-freak/ storage-analyzer/），每目录一个 SKILL.md
-#   - 脚本自动扫上游根目录发现 skill（含 SKILL.md 的子目录）
-#   - Python 依赖：storage-analyzer 纯标准库；hv-analysis 需已发布的
-#     pip 公开包 weasyprint / markdown（SKILL.md 内注明安装命令）
-#
-# 排除项（除通用约定外）：
-#   - evals/            上游评测 fixture（100+ 假数据文件，SKILL.md 未引用）
-#   - install.sh        上游官网一行安装入口，与本仓库分发渠道冲突
-#   - manifest.sha256   校验对象含未 vendor 的 LICENSE/agents 文件，必然失配
-#   - .gitignore        本仓库根 .gitignore 忽略一切嵌套 .gitignore，
-#                       留在工作区会造成 git 状态不一致
-#
 # 用法：
 #   ./scripts/sync-khazix-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-khazix-skills.sh neat-freak          # 只同步 neat-freak

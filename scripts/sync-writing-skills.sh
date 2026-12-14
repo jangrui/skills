@@ -2,15 +2,6 @@
 # ============================================================================
 # sync-writing-skills.sh — 同步写作润色类 skill 的上游更新到 vendor 目录
 #
-# 当前覆盖：humanizer (blader/humanizer)、humanizer-zh (op7418/Humanizer-zh)、
-#           stop-slop (hardikpandya/stop-slop)、shuorenhua (MrGeDiao/shuorenhua)、
-#           no-ai-slop (petergyang/no-ai-slop)
-#
-# 与 sync-diagram-skills.sh 的差异：
-#   - humanizer-zh 上游是「根目录即 skill」（SKILL.md 在仓库根，无 skills/ 子目录）
-#   - 因此用整仓库浅克隆 + rsync 精选文件（SKILL.md + LICENSE），
-#     而非 sparse-checkout skills/<name>/
-#
 # 用法：
 #   ./scripts/sync-writing-skills.sh             # 检查并同步全部
 #   ./scripts/sync-writing-skills.sh humanizer-zh # 只同步指定

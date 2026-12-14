@@ -2,13 +2,6 @@
 # ============================================================================
 # sync-tencent-adm-skills.sh — 同步腾讯会议官方 skill（skillhub.cn）到 skills/tencent-adm/
 #
-# 上游特点（skillhub.cn API 分发，非 git 仓库）：
-#   - 下载口为无版本 latest URL（302 跳转 CDN），新版本由上游静默替换
-#   - 无 sha pin 可言：改为下载后校验来源（SKILL.md 存在、config.json 的
-#     baseUrl 必须指向 mcp.meeting.tencent.com 官方域名、_meta.json slug 匹配）
-#   - zip 内容平铺在根目录（SKILL.md / _meta.json / config.json / references/ / scripts/）
-#   - scripts/ 为纯 Python 标准库 MCP 桥接脚本，运行时依赖 python3 + TENCENT_MEETING_TOKEN
-#
 # 用法：
 #   ./scripts/sync-tencent-adm-skills.sh --check     # 仅检查不修改（dry-run）
 #   ./scripts/sync-tencent-adm-skills.sh             # 同步

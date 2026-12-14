@@ -2,13 +2,6 @@
 # ============================================================================
 # sync-wps-skills.sh — 同步 WPS 官方 Skillhub（wpsai.wpscdn.cn）skill 到 skills/wps/
 #
-# 上游特点（CDN zip 分发，非 git 仓库）：
-#   - 金山文档官方 skill 以版本化 zip 发布：pro/v<版本>/<skill>.zip
-#   - 无 latest 别名、无 manifest：新版本号需人工获知后更新下方 VERSION/SHA256
-#   - zip 为 Windows 打包（路径分隔符为反斜杠），用 python3 解包并规范化路径
-#   - 运行时依赖 kdocs-cli：官方 CDN 预编译二进制，由 skill 内 scripts/setup.sh 安装
-#   - zip 内容为纯 markdown 参考文档 + setup 脚本，无软链、无二进制
-#
 # 用法：
 #   ./scripts/sync-wps-skills.sh --check     # 仅检查不修改（dry-run）
 #   ./scripts/sync-wps-skills.sh             # 同步

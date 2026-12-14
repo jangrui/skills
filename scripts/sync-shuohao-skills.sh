@@ -2,15 +2,6 @@
 # ============================================================================
 # sync-shuohao-skills.sh — 同步 eternityspring/shuohao-skills 上游 skill
 #
-# 上游特点：
-#   - 单仓库多 skill（5 个），skill 在 skills/<name>/ 子目录
-#   - AI 短剧制作管线：novel-characters / novel-outline / novel-art /
-#     novel-script / novel-storyboard
-#   - 纯 SKILL.md + references + examples + scripts/*.mjs，脚本只用 Node
-#     内置模块（node:fs/path/url/assert），零 npm 依赖，需 Node 20+
-#   - 注意：selftest.mjs 有跨 skill 引用（../../novel-*/examples/），
-#     5 个 skill 必须以同名兄弟目录整体存在于 skills/shuohao/ 下
-#
 # 用法：
 #   ./scripts/sync-shuohao-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-shuohao-skills.sh novel-outline       # 子集

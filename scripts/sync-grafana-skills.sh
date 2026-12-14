@@ -2,12 +2,6 @@
 # ============================================================================
 # sync-grafana-skills.sh — 同步 grafana/skills 的上游 skill 到 vendor 目录
 #
-# 上游特点（与 lark 相似，但多嵌套一层 category）：
-#   - 单仓库多 skill：grafana/skills 的 skills/ 下按 category 分组
-#     skills/grafana-<category>/<skill>/SKILL.md
-#   - 7 个 category：grafana-app-sdk / grafana-cloud / grafana-core /
-#     grafana-datasources / grafana-k6 / grafana-lgtm / grafana-plugins
-#
 # 用法：
 #   ./scripts/sync-grafana-skills.sh                          # 检查并同步全部
 #   ./scripts/sync-grafana-skills.sh grafana-core/promql      # 只同步某个（category/skill）

@@ -2,14 +2,6 @@
 # ============================================================================
 # sync-anydoc-skills.sh — 同步 firecrawl/anydoc 上游 skill 到 vendor 目录
 #
-# 上游特点：
-#   - 单仓库单 skill（未来可能扩展），skill 在 skills/<name>/ 子目录
-#   - 上游主体是 Rust 库 + Node/Python/WASM 绑定，仓库巨大；skill 目录
-#     与代码分离，sparse-checkout 只拉 skills/ 目录（cone 模式认目录，
-#     此处合法：skills/ 是目录而非根目录文件）
-#   - skill 为纯 SKILL.md，运行时依赖 npx @firecrawl/anydoc（npm 已发布，
-#     已验证），Node 20+ 免安装
-#
 # 用法：
 #   ./scripts/sync-anydoc-skills.sh                     # 检查并同步全部
 #   ./scripts/sync-anydoc-skills.sh convert-documents-to-markdown

@@ -2,17 +2,6 @@
 # ============================================================================
 # sync-gongwen-gbt9704-skill-skills.sh — 同步 mizzlelover/gongwen-gbt9704-skill 上游
 #
-# 上游特点：
-#   - 单仓库单 skill，SKILL.md 在仓库根目录（禁用 sparse-checkout，用整仓浅克隆 + rsync）
-#   - 零 npm 依赖：生成/校验脚本只 import node: 内置模块，
-#     execFileSync 仅调用本地工具（fc-list / zip / unzip）
-#   - 上游 87MB 中约 48MB 为推广与截图资产。marketplace 条目 source 为 "./"，
-#     ZCode 会为每个场景组缓存整仓，故以下非运行时内容一律不入库：
-#       dist/（TraeWork/WorkBuddy 安装包 zip）、marketing/ 与 punk-assets/（推广图文）、
-#       docs/（上游自装平台说明）、references/assets/（视觉核验截图证据，5MB；
-#       其结论已记录在 references/*.md 文本中）、scripts/install.sh|ps1 与
-#       tests/test-install.sh（上游自装通道，本仓库走市场安装）
-#
 # 用法：
 #   ./scripts/sync-gongwen-gbt9704-skill-skills.sh            # 检查并同步
 #   ./scripts/sync-gongwen-gbt9704-skill-skills.sh --check    # 仅检查不修改（dry-run）

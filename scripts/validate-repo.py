@@ -95,6 +95,14 @@ def check_skill(group: str, rel: str, seen_names: dict[str, str]) -> None:
         error(f"{group}: {rel}/SKILL.md 缺少 description")
     elif len(description) > DESCRIPTION_LIMIT:
         error(f"{group}: {rel}/SKILL.md description 超过 {DESCRIPTION_LIMIT} 字符（{len(description)}）")
+    text = skill_md.read_text(encoding="utf-8")
+    license_ref = re.search(r"^license:.*?\bin (\S+)\s*$", block, re.M)
+    refs = set(re.findall(r"`(agents/[\w./-]+\.md)`", text))
+    if license_ref:
+        refs.add(license_ref.group(1))
+    for ref in sorted(refs):
+        if not (skill_dir / ref).is_file():
+            error(f"{group}: {rel}/SKILL.md 引用的 {ref} 不存在")
     for path in skill_dir.rglob("*"):
         if path.is_symlink():
             error(f"{group}: {path.relative_to(ROOT)} 是符号链接")

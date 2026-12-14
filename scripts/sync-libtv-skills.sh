@@ -2,11 +2,6 @@
 # ============================================================================
 # sync-libtv-skills.sh — 同步 libtv-labs/libtv-skills 上游 skill 到 vendor 目录
 #
-# 上游特点：
-#   - 单仓库单 skill 形态（当前仅 skills/libtv-skill/ 一个 skill）
-#   - SKILL.md 在 skills/<name>/ 子目录，可用 sparse-checkout
-#   - skill 为 Python 脚本（仅标准库），运行时依赖 python3 + LIBTV_ACCESS_KEY
-#
 # 用法：
 #   ./scripts/sync-libtv-skills.sh              # 检查并同步全部
 #   ./scripts/sync-libtv-skills.sh libtv-skill  # 只同步 libtv-skill

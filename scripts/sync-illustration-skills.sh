@@ -2,10 +2,6 @@
 # ============================================================================
 # sync-illustration-skills.sh — 同步插图类上游更新到 vendor 目录
 #
-# 支持两个 skill（使用不同同步策略）：
-#   1. ian-xiaohei-illustrations — SKILL.md 在子目录（sparse-checkout）
-#   2. guizang-social-card       — SKILL.md 在根目录（浅克隆 + rsync）
-#
 # 用法：
 #   ./scripts/sync-illustration-skills.sh                        # 全部
 #   ./scripts/sync-illustration-skills.sh ian-xiaohei-illustrations  # 单个

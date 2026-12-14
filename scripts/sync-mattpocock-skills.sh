@@ -2,14 +2,6 @@
 # ============================================================================
 # sync-mattpocock-skills.sh — 同步 mattpocock/skills 的上游 skill 到 vendor 目录
 #
-# 上游特点（单仓库多 skill / 两层 bucket，但只 vendor promoted 两桶）：
-#   - 单仓库多 skill：mattpocock/skills 的 skills/ 下按 bucket 分组
-#     skills/engineering/<skill>/SKILL.md
-#     skills/productivity/<skill>/SKILL.md
-#   - 仅 engineering/ + productivity/ 为 promoted（与上游 .claude-plugin/plugin.json 一致）
-#   - 故意不 vendor：misc/ / personal/ / in-progress/ / deprecated/
-#   - 纯 md + agents/openai.yaml（+ 极少数 shell 模板），无 monorepo 兄弟包
-#
 # 用法：
 #   ./scripts/sync-mattpocock-skills.sh                          # 检查并同步全部
 #   ./scripts/sync-mattpocock-skills.sh engineering/tdd          # 只同步某个

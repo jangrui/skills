@@ -2,13 +2,6 @@
 # ============================================================================
 # sync-shotcraft-skills.sh — 同步 Vincentwei1021/video-shotcraft 上游到 vendor 目录
 #
-# 上游特点：
-#   - 单仓库单 skill，SKILL.md 在仓库根目录（禁用 sparse-checkout，用整仓浅克隆 + rsync）
-#   - 跨目录引用密集：SKILL.md → references/ + demos/<卡名>/ + assets/lib/ +
-#     assets/audio/ + template/ + gallery/ + jianying-export/，必须整体 vendor
-#   - 运行时依赖均为已发布 npm 包（remotion / @remotion/* / three /
-#     @react-three/fiber / @remotion/three）与 ffmpeg、librosa（pip）
-#
 # 用法：
 #   ./scripts/sync-shotcraft-skills.sh            # 检查并同步
 #   ./scripts/sync-shotcraft-skills.sh --check    # 仅检查不修改（dry-run）

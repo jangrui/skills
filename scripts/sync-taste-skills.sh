@@ -2,14 +2,6 @@
 # ============================================================================
 # sync-taste-skills.sh — 同步 Leonxlnx/taste-skill 的上游 skill 到 vendor 目录
 #
-# 上游特点（单仓库多 skill / 扁平）：
-#   - Leonxlnx/taste-skill 的 skills/ 下每个 skill 一个子目录
-#     skills/<skill>/SKILL.md
-#   - 一套连贯的 anti-slop 前端设计框架（前端代码 + 图片生成驱动 prompt）
-#   - 根目录无 package.json，无 workspaces，无运行时脚本依赖
-#     （skill.sh / scripts/ / research/ 均为仓库维护资产，不 vendor）
-#   - 纯 SKILL.md，自包含
-#
 # 用法：
 #   ./scripts/sync-taste-skills.sh                  # 检查并同步全部
 #   ./scripts/sync-taste-skills.sh taste-skill      # 只同步某个

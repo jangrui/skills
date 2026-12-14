@@ -2,14 +2,6 @@
 # ============================================================================
 # sync-anthropic-skills.sh — 同步 anthropics/skills 的上游 skill 到 vendor 目录
 #
-# 与仓库通用约定的两处刻意偏离（勿"修复"）：
-#   - 保留各 skill 目录内的 LICENSE.txt：SKILL.md frontmatter 显式引用
-#     `license: Complete terms in LICENSE.txt`，且 docx/pdf/pptx/xlsx 四个 skill
-#     为 Anthropic 专属条款（非 Apache-2.0），剔除 LICENSE 会丢失法律条款。
-#     其余上游的 LICENSE 都在仓库根目录，故通用约定排除之；这里在 skill 本体内。
-#   - 保留 skill-creator 的 agents/：grader.md/comparator.md/analyzer.md 被
-#     SKILL.md 直接引用，是 skill 本体而非仓库级 Claude 配置。
-#
 # 用法：
 #   ./scripts/sync-anthropic-skills.sh              # 检查并同步全部
 #   ./scripts/sync-anthropic-skills.sh mcp-builder   # 只同步 mcp-builder
@@ -155,7 +147,7 @@ sync_one() {
   fi
 
   mkdir -p "$vendor_dir"
-  # 注意：不排除 LICENSE.txt（见文件头说明）；无 evals/ 类非运行时目录
+  # 注意：不排除 LICENSE.txt（SKILL.md frontmatter 引用它）；无 evals/ 类非运行时目录
   rsync -a ${old_commit:+--delete} --exclude='.upstream-commit' "$src/" "$vendor_dir/"
   echo "$new_commit" > "$commit_file"
   echo "  ✅ 已更新 $skill"

@@ -2,14 +2,6 @@
 # ============================================================================
 # sync-imagegen-skills.sh — 同步 Leonxlnx/imagegen-skills 的上游 skill 到 vendor 目录
 #
-# 上游特点（单仓库多 skill / 扁平）：
-#   - Leonxlnx/imagegen-skills 的 skills/ 下每个 skill 一个子目录
-#     skills/<skill>/SKILL.md
-#   - 图片生成驱动的前端设计 skill（2026-11 自 taste-skill 拆出的独立仓库）
-#   - 根目录无 package.json，无 workspaces，无运行时脚本依赖
-#     （tests/ 为仓库维护资产，不 vendor）
-#   - 纯 SKILL.md，自包含
-#
 # 用法：
 #   ./scripts/sync-imagegen-skills.sh                  # 检查并同步全部
 #   ./scripts/sync-imagegen-skills.sh imagegen-frontend-web  # 只同步某个

@@ -121,7 +121,7 @@
 - [mattpocock/skills](https://github.com/mattpocock/skills) — 工程实践技能
 - [firecrawl/anydoc](https://github.com/firecrawl/anydoc) — 文档转 Markdown 技能
 - [mizzlelover/gongwen-gbt9704-skill](https://github.com/mizzlelover/gongwen-gbt9704-skill) — 按 GB/T 9704-2012 生成公文 DOCX：版心、字体、标题层级、文号、页码、附件与版记（MIT）
-- [anthropics/skills](https://github.com/anthropics/skills) — Anthropic 官方 skill：docx/pdf/pptx/xlsx 文档处理、claude-api 参考、skill-creator、mcp-builder 等（部分采用 Apache-2.0；文档处理 skill 为 Anthropic 专属条款，随 skill 保留 LICENSE.txt）
+- [anthropics/skills](https://github.com/anthropics/skills) — Anthropic 官方 skill：docx/pdf/pptx/xlsx 文档处理、claude-api 参考、skill-creator、mcp-builder 等（Apache-2.0，随 skill 保留 LICENSE.txt）
 - [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) — anti-slop 前端设计技能
 - [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) — 图片生成驱动的网页与移动端设计稿技能
 - [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) — 电影感产品视频制作：镜头配方卡、Ink Press 宣传片模板、Remotion 组件与音频资产（Apache-2.0）
