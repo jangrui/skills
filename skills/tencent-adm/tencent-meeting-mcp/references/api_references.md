@@ -12,6 +12,8 @@
   - [取消会议](#cancel_meeting--取消会议)
   - [查询会议详情](#get_meeting--查询会议详情)
   - [通过会议号查询](#get_meeting_by_code--通过会议号查询)
+  - [通过会议邀请链接查询](#get_meeting_by_link--通过会议邀请链接查询)
+  - [添加到我的会议列表](#add_meeting_to_my_list--添加到我的会议列表)
 - [成员管理](#成员管理)
   - [获取参会成员明细](#get_meeting_participants--获取参会成员明细)
   - [获取受邀成员列表](#get_meeting_invitees--获取受邀成员列表)
@@ -247,6 +249,54 @@ python3 scripts/tencent_meeting.py tools/call '{
 ### `get_meeting_by_code` — 通过会议号查询
 
 参数以 MCP schema 为准（`tools/list`）。
+
+---
+
+### `get_meeting_by_link` — 通过会议邀请链接查询
+
+> 💡 **适用范围**：仅处理「会议邀请链接 / 会议短链」，`meeting_link` 必须**原样**填入，禁止改写成会议号、禁止自行解析链接参数。**录制分享链接不走本工具**（录制定位请走 `search_records`）。
+>
+> 参数以 MCP schema 为准（`tools/list`）。
+
+#### 调用示例
+
+```bash
+# 通过会议邀请链接/短链查会议详情
+python3 scripts/tencent_meeting.py tools/call '{
+  "name": "get_meeting_by_link",
+  "arguments": {
+    "meeting_link": "https://meeting.tencent.com/dm/xxxxxxxxxxxx"
+  }
+}'
+```
+
+---
+
+### `add_meeting_to_my_list` — 添加到我的会议列表
+
+> 💡 **写操作**：把会议加入当前用户的「我的会议列表」。调用前需先 `get_meeting_by_code` / `get_meeting_by_link` 向用户确认会议主题与时间后再添加。
+> 参数以 MCP schema 为准（`tools/list`）。
+
+#### 调用示例
+
+```bash
+# 按会议号添加
+python3 scripts/tencent_meeting.py tools/call '{
+  "name": "add_meeting_to_my_list",
+  "arguments": {
+    "meeting_code": "904-854-736"
+  }
+}'
+
+# 按会议邀请链接添加（带密码）
+python3 scripts/tencent_meeting.py tools/call '{
+  "name": "add_meeting_to_my_list",
+  "arguments": {
+    "meeting_link": "https://meeting.tencent.com/dm/xxxxxxxxxxxx",
+    "password": "123456"
+  }
+}'
+```
 
 ---
 

@@ -225,6 +225,7 @@ schedule_meeting({
 **处理流程**
 - 有 meeting_id → 直接调用 `get_meeting`
 - 有会议号 → `get_meeting_by_code` → `get_meeting`
+- 有会议邀请链接/短链 → 直接调用 `get_meeting_by_link`（`meeting_link` 原样填入，禁改写成会议号、禁解析链接参数；录制链接不走本工具）
 - 查看参会人员 → `get_meeting_participants`
 - 查看受邀成员 → `get_meeting_invitees`
 - 查看等候室成员 → `get_waiting_room`
@@ -234,6 +235,7 @@ schedule_meeting({
 - `export_participants` 为异步导出，返回 `job_id`，需通过 `get_job_result` 轮询任务状态
 - `get_job_result` 返回 status：1-成功（可获取下载链接，有效期2小时）、2-失败（查看 error_msg）、3-处理中（稍后重试）
 - 导出适用于需要完整参会统计数据（如考勤分析）的场景，普通查看参会人员使用 `get_meeting_participants` 即可
+- `get_meeting_by_link` 返回同构的会议详情，字段缺失代表当前身份看不到，不要据此推断为空值
 
 **输出规范**
 展示会议基本信息、人员列表、会议录制信息等，附带追踪信息
@@ -270,6 +272,28 @@ schedule_meeting({
 **输出规范**
 - 上传：展示 `uploaded` 列表（文件名 + 大小）+ `failures` 列表（文件名 + 原因）+ 追踪信息
 - 下载：展示 `file_name` + `download_url` + 过期时间 + 追踪信息
+
+---
+
+### 场景4B：添加会议到我的会议列表
+
+**触发条件**
+用户要求"收藏会议 / 加入我的会议列表 / 保存这个会议"等，将一场会议加到当前用户的我的会议列表
+
+**处理流程**
+- 用户给的是会议号 → `add_meeting_to_my_list(meeting_code)`
+- 用户给的是会议邀请链接/短链 → `add_meeting_to_my_list(meeting_link)`
+- 会议设置了密码 → 追加 `password`（会议号或链接添加都一样需要）
+
+**硬规则**
+- **用户给什么传什么**：禁止把链接改写成会议号，也不要把会议号拼成链接；两者都传时下游以 `meeting_link` 为准
+- **写操作前置确认**：调用前应先 `get_meeting_by_code` / `get_meeting_by_link` 向用户确认会议主题与时间，用户明确同意后再添加
+- **录制链接不走本工具**
+- **密码交互**：当下游提示需要密码或密码错误时，向用户索要密码后重试，不要自行猜测；具体错误态语义以工具返回为准
+- **幂等**：同一会议重复添加视为成功，不要向用户报错
+
+**输出规范**
+展示添加结果（成功 / 需补充密码 / 其它错误原样透出）+ 追踪信息
 
 ---
 
@@ -746,6 +770,8 @@ Agent 在执行腾讯会议相关任务过程中遇到以下任何情况时，**
 | `cancel_meeting` | 取消会议，支持子会议/整场周期性会议 | 场景3 |
 | `get_meeting` | 通过 meeting_id 查询会议详情 | 场景2/3/4 |
 | `get_meeting_by_code` | 通过会议号转换为 meeting_id | 通用规则-Code转换 |
+| `get_meeting_by_link` | 通过会议邀请链接/短链查询会议详情（录制链接不走本工具） | 场景4 |
+| `add_meeting_to_my_list` | 通过会议号或会议链接添加会议到我的会议列表（会议有密码时需传 `password`） | 场景4B |
 | `get_meeting_participants` | 获取参会成员明细 | 场景4 |
 | `get_meeting_invitees` | 获取受邀成员列表 | 场景4、场景11（变更前展示） |
 | `get_waiting_room` | 查询等候室成员 | 场景4 |
